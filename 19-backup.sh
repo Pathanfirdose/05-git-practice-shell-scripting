@@ -21,7 +21,7 @@ then
     exit 1
 fi
 
-if [ ! -d $SOURCE_DIR ]
+if [ ! -d $SOURCE_DIR ] # ! is false and -d $SOURCE_DIR is true if directory exist.Now if directory
 then
     echo "$SOURCE_DIR does not exist...Please check"
 fi
@@ -57,4 +57,27 @@ then
     fi
 else
     echo "No files older than $DAYS"
+fi
+#########################################################
+# fro my understanding
+#################################
+
+if [ ! -d $SOURCE_DIR ] 
+then
+    echo "$SOURCE_DIR does not exist...Please check" # if result of [ ! -d $SOURCE_DIR ] is true then this echo is correct
+fi
+
+if [ ! -d $DEST_DIR ]
+then
+    echo "$DEST_DIR does not exist...Please check"
+fi
+
+# ! is false and -d $SOURCE_DIR is true if directory exist.Now if directory exists then ! -d $SOURCE_DIR is false
+
+# false X false = True -- now if directory not exists then it is true
+# false X True  = False -- now if directory exists then it is false
+
+if [ ! -d $SOURCE_DIR ]
+then
+    echo "$SOURCE_DIR doesnt exist..please check"
 fi
